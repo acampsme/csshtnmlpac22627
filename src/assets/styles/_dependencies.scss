@@ -1,7 +1,9 @@
-/**
- * Import any npm dependencies in this file
- * see commented examples below
- */
-
-// @import "some-node-module";
-// @import "@some-company/some-node-module";
+@use "variables";
+@use "bootstrap/scss/bootstrap" with (
+  $primary: variables.$ink,
+  $secondary: variables.$coral,
+  $success: variables.$mint,
+  $border-radius: 0.75rem,
+  $font-family-sans-serif: variables.$font-family-sans-serif,
+  $enable-shadows: true
+);

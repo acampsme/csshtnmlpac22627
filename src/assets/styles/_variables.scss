@@ -1,12 +1,21 @@
 @use "sass:color";
 
 $font-family-sans-serif:
-  -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
-  Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  -apple-system, blinkmacsystemfont, "Segoe UI", roboto, "Helvetica Neue",
+  arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
 $font-family-serif: "Georgia", "Times New Roman", serif;
-
-$uoc-corporate: #000078;
-$uoc-masterbrand: #73edff;
-$uoc-bg: color.scale($uoc-masterbrand, $lightness: 70%);
-
+$ink: #12304a;
+$paper: #f4f8fb;
+$coral: #4c86a8;
+$sun: #a9d5ea;
+$mint: #79bec9;
+$lilac: #9aaec7;
+$ice: #dceaf3;
+$uoc-corporate: $ink;
+$uoc-bg: $paper;
 $mqMinWidth: 420px;
+
+@function tint($color, $weight: 10%) {
+  @return color.mix(white, $color, $weight);
+}
+

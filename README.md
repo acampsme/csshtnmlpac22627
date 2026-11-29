@@ -67,3 +67,42 @@ Always run the following commands during the development stage and for productio
 Feel free to create a [new issue](https://github.com/uoc-advanced-html-css/uoc-boilerplate/issues/new/) or drop me a line at jorditarrida@uoc.edu.
 
 Are you using this Boilerplate for your projects or for educational purposes? I would love to hear about it!
+
+## PAC2 — Veus obertes
+
+Aquest projecte implementa un lloc responsive de quatre pàgines per a unes jornades i un concurs literaris:
+
+- `src/index.html`: portada-pòster amb CSS Grid i alternativa amb `@supports`.
+- `src/ponents.html`: retícula Flex de ponents i tallers, sense classes `.row` ni `.col-*`.
+- `src/article.html`: pàgina editorial amb quatre paràgrafs, dues fotografies, cita i llista estilitzada.
+- `src/concurs.html`: pàgina lliure de bases i premis amb components interactius.
+
+### Metodologia i criteris
+
+S’ha aplicat una estructura SMACSS simplificada: variables i dependències a parcials globals i una partial per a cada pàgina. Els noms de classes són descriptius i modulars. S’han importat les eines mitjançant `_variables.scss`, `_dependencies.scss` i `layouts/`.
+
+Els paràmetres Bootstrap personalitzats són el color primari, el secundari, el radi de vores i les ombres. S’usen els components navbar, cards, accordion, modal i botons. Font Awesome s’usa com a dependència externa per a icones.
+
+### Tècniques CSS
+
+La portada usa CSS Grid i una alternativa dins `@supports not (display: grid)`. La retícula de ponents és Flex i canvia de tres a dues i una columna mitjançant container queries. Les quatre pàgines tenen un context `container-type`.
+
+La portada i l’article usen capes de cascada (`@layer`) per separar `reset`, `layout` i `components`. L’article usa `:has()` per detectar el lead i `:is()` per agrupar elements. La pàgina lliure usa `dvh`, `cqi`, `clamp` i `oklch`.
+
+Les quatre pàgines comparteixen una identitat visual amb colors freds (blau fosc, glacial i lavanda) i un motiu repetitiu de diagonals amb una quadrícula suau de 3rem. Aquest motiu apareix al fons de les pàgines i als encapçalaments, mentre que les vinyetes i ombres mantenen el mateix marc blau per unificar la retícula editorial.
+
+### Configuració i validació
+
+Stylelint usa `stylelint-config-standard-scss` i `stylelint-scss`, amb normes per a variables, classes i notació moderna de color.
+
+```sh
+npm run lint:styles
+npm run build
+```
+
+### Execució
+
+```sh
+npm install
+npm run dev
+```

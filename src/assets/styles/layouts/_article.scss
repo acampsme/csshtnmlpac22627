@@ -1,0 +1,124 @@
+@use "../variables";
+@layer reset, layout, components;
+
+@layer layout {
+  .article-page {
+    container: article / inline-size;
+    background:
+      linear-gradient(135deg, rgb(18 48 74 / 5%) 25%, transparent 25%) 0 0 / 3rem 3rem,
+      linear-gradient(315deg, rgb(18 48 74 / 5%) 25%, transparent 25%) 0 0 / 3rem 3rem,
+      variables.$paper;
+  }
+
+  .article-layout {
+    width: min(68rem, calc(100% - 2rem));
+    margin-inline: auto;
+    padding-block: clamp(2rem, 6vw, 5rem);
+  }
+
+  .article-header {
+    max-width: 50rem;
+    margin-inline: auto;
+    padding-bottom: 1.5rem;
+    text-align: center;
+
+    h1 {
+      margin-bottom: 0.75rem;
+      font-family: variables.$font-family-serif;
+      font-size: clamp(2.75rem, 9cqi, 6.5rem);
+      line-height: 0.95;
+    }
+  }
+
+  .article-byline {
+    color: variables.$coral;
+    font-weight: 700;
+  }
+
+  .article-body {
+    max-width: 50rem;
+    margin-inline: auto;
+
+    > p {
+      font-size: 1.08rem;
+      line-height: 1.75;
+    }
+  }
+}
+
+@layer components {
+  .article-body:has(.lead) .lead {
+    font-family: variables.$font-family-serif;
+    font-size: 1.45rem;
+  }
+
+  .article-body blockquote,
+  .article-body :is(h2, h3) {
+    color: variables.$ink;
+  }
+
+  .article-body blockquote {
+    margin: 2rem 0;
+    padding: 1.5rem 2rem;
+    border-left: 0.75rem solid variables.$sun;
+    background: variables.tint(variables.$ice, 35%);
+    font-family: variables.$font-family-serif;
+    font-size: clamp(1.35rem, 4cqi, 2.25rem);
+  }
+
+  .article-list {
+    margin: 2rem 0;
+    padding: 0;
+    counter-reset: article-step;
+    list-style: none;
+
+    li {
+      position: relative;
+      margin-bottom: 1rem;
+      padding: 1.25rem 1.25rem 1.25rem 4.5rem;
+      background: rgb(255 255 255 / 70%);
+      border-block: 1px solid rgb(23 32 78 / 15%);
+      counter-increment: article-step;
+
+      &::before {
+        position: absolute;
+        top: 1rem;
+        left: 1.25rem;
+        content: "0" counter(article-step);
+        color: variables.$coral;
+        font-weight: 800;
+      }
+    }
+  }
+
+  .article-figure {
+    margin: 2rem 0;
+
+    img {
+      width: 100%;
+      max-height: 32rem;
+      object-fit: cover;
+      border: 2px solid variables.$ink;
+    }
+
+    figcaption {
+      margin-top: 0.5rem;
+      color: rgb(23 32 78 / 72%);
+      font-size: 0.875rem;
+    }
+  }
+}
+
+@container article (max-width: 650px) {
+  .article-layout {
+    width: min(100% - 2.5rem, 50rem);
+  }
+
+  .article-header h1 {
+    font-size: clamp(2.5rem, 13cqi, 4.5rem);
+  }
+
+  .article-body blockquote {
+    margin-inline: -0.25rem;
+  }
+}

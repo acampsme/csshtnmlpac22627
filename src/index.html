@@ -1,34 +1,35 @@
 <!doctype html>
-
-<html>
+<html lang="ca">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
+    <meta name="description" content="Jornades Veus Obertes i concurs literari." />
     <link rel="stylesheet" type="text/css" href="./assets/styles/main.scss" />
-    <!-- do not remove this line! -->
-    <title>UOC Boilerplate</title>
+    <title>Veus obertes — Jornades i concurs literari</title>
   </head>
-  <body>
-    <div class="uoc-container">
-      <picture>
-        <source
-          srcset="./assets/images/logo.png?as=webp&width=350"
-          type="image/webp"
-        />
-        <img
-          src="./assets/images/logo.png?width=350"
-          alt="Universitat Oberta de Catalunya"
-          class="uoc-logo"
-        />
-      </picture>
-      <h1 class="uoc-title">Hello, UOC!</h1>
-      <p>
-        This is a starter template for the Advanced HTML and CSS Tools courses
-        from the Master's Program in Multimedia Applications and the Master's
-        Program in Web App and Website Development at the Universitat Oberta de
-        Catalunya.
-      </p>
-    </div>
+  <body class="home-page">
+    <include src="./views/header.html"></include>
+    <main class="poster-shell">
+      <section class="poster" aria-labelledby="poster-title">
+        <p class="poster-kicker">Jornades literàries · Girona · 2026</p>
+        <h1 id="poster-title">
+          <span>Veus</span>
+          <span>obertes</span>
+        </h1>
+        <p class="poster-date"><strong>18—20</strong> de setembre</p>
+        <div class="poster-copy">
+          <p>Paraules, oficis i comunitat</p>
+          <a class="btn btn-light poster-link" href="./article.html">
+            Descobrir el programa
+          </a>
+        </div>
+        <div class="poster-seal" aria-label="Concurs literari">
+          <span>Concurs</span>
+          <strong>2026</strong>
+        </div>
+        <div class="poster-stamp" aria-hidden="true">Escriure ens uneix</div>
+      </section>
+    </main>
     <include src="./views/footer.html"></include>
     <script type="module" src="./assets/scripts/main.js"></script>
     <!-- do not remove this line! -->

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ca">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content="Bases i premis del concurs literari Veus Obertes." />
+    <link rel="stylesheet" type="text/css" href="./assets/styles/main.scss" />
+    <title>Concurs literari — Veus obertes</title>
+  </head>
+  <body class="contest-page">
+    <include src="./views/header.html"></include>
+    <main class="contest-shell">
+      <section class="contest-hero" aria-labelledby="contest-title">
+        <p class="eyebrow">Premis per a noves veus</p>
+        <h1 id="contest-title">Fes volar una història</h1>
+        <p>Relats breus · Poesia · Premi jove</p>
+      </section>
+      <section class="contest-content">
+        <div class="accordion" id="contestAccordion">
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                data-bs-target="#categories" aria-expanded="true" aria-controls="categories">
+                Categories
+              </button>
+            </h2>
+            <div id="categories" class="accordion-collapse collapse show" data-bs-parent="#contestAccordion">
+              <div class="accordion-body">
+                Relat fins a 3.000 paraules, poemari fins a 40 versos i obra curta de participants entre 14 i 17 anys.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                data-bs-target="#dates" aria-expanded="false" aria-controls="dates">
+                Dates i enviament
+              </button>
+            </h2>
+            <div id="dates" class="accordion-collapse collapse" data-bs-parent="#contestAccordion">
+              <div class="accordion-body">
+                El termini acaba el 31 de juliol de 2026. Els textos s'han d'enviar en PDF anònim.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                data-bs-target="#prizes" aria-expanded="false" aria-controls="prizes">
+                Premis
+              </button>
+            </h2>
+            <div id="prizes" class="accordion-collapse collapse" data-bs-parent="#contestAccordion">
+              <div class="accordion-body">
+                600 €, publicació digital i una lliçó individual amb una persona del jurat.
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="contest-callout">
+          <i class="fa-solid fa-scroll" aria-hidden="true"></i>
+          <h2>Presenta la teva veu</h2>
+          <p>Una sola obra pot obrir moltes portes.</p>
+          <button class="btn btn-secondary" type="button" data-bs-toggle="modal"
+            data-bs-target="#submissionModal">Veure bases</button>
+        </aside>
+      </section>
+    </main>
+    <div class="modal fade" id="submissionModal" tabindex="-1" aria-labelledby="submissionTitle" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title fs-5" id="submissionTitle">Bases de presentació</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tancar"></button>
+          </div>
+          <div class="modal-body">
+            Inclou el text, un pseudònim i un formulari amb les dades de l'autoria. Les obres han de ser originals i inèdites.
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Entesos</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <include src="./views/footer.html"></include>
+    <script type="module" src="./assets/scripts/main.js"></script>
+  </body>
+</html>

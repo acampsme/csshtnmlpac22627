@@ -1,60 +1,253 @@
 @use "../variables";
+@layer reset, layout, components;
 
-* {
-  box-sizing: border-box;
-}
+@layer reset {
+  * {
+    box-sizing: border-box;
+  }
 
-body {
-  display: flex;
-  flex-direction: column;
-  height: 100vh;
-  margin: 0;
-  padding: 2rem;
-  font-family: variables.$font-family-sans-serif;
-  font-size: 16px;
-  line-height: 24px;
-  background-color: variables.$uoc-bg;
-  color: variables.$uoc-corporate;
-}
+  html {
+    scroll-behavior: smooth;
+  }
 
-.uoc-container {
-  max-width: 800px;
-  margin: auto;
-  padding: 2rem;
-  border-radius: 2rem;
-  text-align: center;
-  background-color: #fff;
-  box-shadow:
-    0 4px 6px -1px rgba(0, 0, 0, 0.1),
-    0 2px 4px -1px rgba(0, 0, 0, 0.06);
-}
+  body {
+    margin: 0;
+  }
 
-.uoc-logo {
-  display: block;
-  margin-left: auto;
-  margin-right: auto;
-  margin-bottom: 1.5rem;
-  max-width: 200px;
-  height: auto;
+  img {
+    max-width: 100%;
+  }
 
-  @media (min-width: variables.$mqMinWidth) {
-    max-width: none;
+  a {
+    text-decoration: none;
   }
 }
 
-.uoc-title {
-  font-family: variables.$font-family-serif;
-  font-size: 24px;
-  font-weight: 700;
-  color: variables.$uoc-corporate;
+@layer layout {
+  .home-page {
+    display: flex;
+    min-height: 100dvh;
+    flex-direction: column;
+    background:
+      linear-gradient(135deg, rgb(18 48 74 / 5%) 25%, transparent 25%) 0 0 / 3rem 3rem,
+      linear-gradient(315deg, rgb(18 48 74 / 5%) 25%, transparent 25%) 0 0 / 3rem 3rem,
+      variables.$paper;
+    color: variables.$ink;
+  }
 
-  @media (min-width: variables.$mqMinWidth) {
-    font-size: 36px;
+  .site-navbar {
+    background:
+      linear-gradient(90deg, transparent 95%, rgb(169 213 234 / 18%) 95%) 0 0 / 2.5rem 100%,
+      variables.$ink;
+
+    .navbar-brand {
+      color: variables.$paper;
+      font-family: variables.$font-family-serif;
+      font-weight: 700;
+    }
+
+    .nav-link {
+      color: rgb(255 255 255 / 80%);
+      font-weight: 600;
+
+      &:hover,
+      &:focus {
+        color: variables.$sun;
+      }
+    }
+  }
+
+  .poster-shell {
+    width: 100%;
+    min-height: 70dvh;
+    flex: 1;
+    container: poster / inline-size;
+  }
+
+  .poster {
+    position: relative;
+    display: grid;
+    min-height: 70dvh;
+    grid-template-columns: 1fr 0.55fr;
+    grid-template-rows: auto 1fr auto;
+    gap: 1.5rem;
+    padding: clamp(1.25rem, 5vw, 4rem);
+    overflow: hidden;
+    background:
+      linear-gradient(135deg, transparent 48%, rgb(23 32 78 / 8%) 48% 51%, transparent 51%),
+      variables.$coral;
+  }
+
+  .poster-kicker {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .poster h1 {
+    align-self: center;
+    margin: 0;
+    color: variables.$paper;
+    font-family: variables.$font-family-serif;
+    font-size: clamp(4rem, 13cqi, 10rem);
+    line-height: 0.78;
+
+    span {
+      display: block;
+    }
+
+    span:last-child {
+      color: variables.$ink;
+      font-style: italic;
+    }
+  }
+
+  .poster-date {
+    align-self: end;
+    margin: 0;
+    padding: 1rem 1.25rem;
+    background: variables.$sun;
+    color: variables.$ink;
+
+    strong {
+      display: block;
+      font-size: 2.75rem;
+      line-height: 1;
+    }
+  }
+
+  .poster-copy {
+    display: flex;
+    grid-column: 1 / -1;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 1rem;
+    border-top: 2px solid variables.$ink;
+
+    p {
+      margin: 0;
+      font-family: variables.$font-family-serif;
+      font-size: 1.25rem;
+    }
+  }
+
+  .poster-seal {
+    position: absolute;
+    top: 20%;
+    right: 8%;
+    display: grid;
+    width: clamp(5rem, 10vw, 8rem);
+    aspect-ratio: 1;
+    place-content: center;
+    border: 2px solid variables.$ink;
+    border-radius: 50%;
+    background: variables.$mint;
+    text-align: center;
+    transform: rotate(8deg);
+
+    strong {
+      display: block;
+      font-size: 1.5rem;
+    }
+  }
+
+  .poster-stamp {
+    display: none;
+  }
+
+  .site-footer {
+    border-top: 1px solid rgb(18 48 74 / 20%);
+    background:
+      linear-gradient(90deg, transparent 95%, rgb(18 48 74 / 7%) 95%) 0 0 / 2.5rem 100%,
+      variables.tint(variables.$ice, 45%);
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: 2rem;
+    padding-block: 1.5rem;
+
+    p {
+      margin: 0.25rem 0 0;
+    }
+
+    nav {
+      display: flex;
+      gap: 1rem;
+
+      a {
+        color: variables.$ink;
+      }
+    }
   }
 }
 
-.uoc-footer {
-  margin-top: 1.5rem;
-  font-size: 0.75rem;
-  text-align: center;
+@layer components {
+  .poster-link {
+    border: 0;
+  }
+}
+
+@supports (display: grid) {
+  .poster {
+    display: grid;
+  }
+}
+
+@supports not (display: grid) {
+  .poster {
+    display: flex;
+    min-height: 70dvh;
+    flex-direction: column;
+  }
+
+  .poster h1,
+  .poster-date,
+  .poster-copy {
+    margin-block: 1.25rem;
+  }
+
+  .poster-copy {
+    align-items: flex-start;
+  }
+}
+
+@container poster (max-width: 650px) {
+  .poster {
+    grid-template-columns: 1fr;
+  }
+
+  .poster h1 {
+    font-size: clamp(3.5rem, 18cqi, 7rem);
+  }
+
+  .poster-seal {
+    top: 25%;
+  }
+
+  .poster-copy {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (width <= 420px) {
+  .poster-seal {
+    position: relative;
+    top: auto;
+    right: auto;
+  }
+
+  .footer-grid nav {
+    flex-wrap: wrap;
+  }
 }

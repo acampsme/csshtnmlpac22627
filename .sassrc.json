@@ -1,0 +1,9 @@
+{
+  "quietDeps": true,
+  "silenceDeprecations": [
+    "color-functions",
+    "color-4-api",
+    "global-builtin",
+    "import"
+  ]
+}

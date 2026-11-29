@@ -1,0 +1,80 @@
+@use "../variables";
+
+.contest-page {
+  min-height: 100dvh;
+  container: contest / inline-size;
+  background:
+    linear-gradient(135deg, rgb(18 48 74 / 5%) 25%, transparent 25%) 0 0 / 3rem 3rem,
+    linear-gradient(315deg, rgb(18 48 74 / 5%) 25%, transparent 25%) 0 0 / 3rem 3rem,
+    oklch(97% 0.025 225deg);
+  color: variables.$ink;
+}
+
+.contest-shell {
+  width: min(72rem, 92vw);
+  margin-inline: auto;
+  padding-block: clamp(2.5rem, 7vw, 6rem);
+}
+
+.contest-hero {
+  min-height: 35dvh;
+  padding: clamp(2rem, 8vw, 6rem);
+  background:
+    linear-gradient(135deg, transparent 48%, rgb(18 48 74 / 8%) 48% 51%, transparent 51%),
+    radial-gradient(circle at 85% 25%, variables.$sun 0 8%, transparent 8.5%),
+    linear-gradient(135deg, variables.$lilac 0 55%, variables.tint(variables.$mint, 30%) 55%);
+  border: 2px solid variables.$ink;
+  box-shadow: 12px 12px 0 variables.$ink;
+
+  h1 {
+    max-width: 12ch;
+    margin-bottom: 1rem;
+    font-family: variables.$font-family-serif;
+    font-size: clamp(3rem, 11cqi, 8rem);
+    line-height: 0.9;
+  }
+
+  p:last-child {
+    font-weight: 700;
+  }
+}
+
+.contest-content {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+.contest-callout {
+  min-height: 18rem;
+  padding: 2rem;
+  background: variables.$ink;
+  color: variables.$paper;
+
+  i {
+    color: variables.$sun;
+    font-size: 2.5rem;
+  }
+
+  h2 {
+    margin-top: 1.5rem;
+    font-family: variables.$font-family-serif;
+  }
+}
+
+.accordion-button:not(.collapsed) {
+  background: variables.tint(variables.$mint, 55%);
+  color: variables.$ink;
+  box-shadow: none;
+}
+
+@container contest (max-width: 700px) {
+  .contest-content {
+    grid-template-columns: 1fr;
+  }
+
+  .contest-hero {
+    min-height: 28dvh;
+  }
+}
