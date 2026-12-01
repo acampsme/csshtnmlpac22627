@@ -114,12 +114,4 @@ npm run dev
 
 ## Documentació de la pràctica
 
-- [Metodologia i arquitectura](docs/01-metodologia.md)
-- [Decisions de disseny i pàgines](docs/02-disseny-i-pagines.md)
-- [Tècniques CSS i requisits tècnics](docs/03-tecniques-css.md)
-- [Bootstrap, Font Awesome i Sass](docs/04-dependencies-i-sass.md)
-- [Stylelint i qualitat](docs/05-stylelint-i-qualitat.md)
-- [Procés de desenvolupament i validació](docs/06-proces-i-validacio.md)
-- [Publicació i desplegament](docs/07-publicacio.md)
-- [Comprovació dels requisits PAC2](docs/08-requisits-pac2.md)
-- [Guió de la demo de 5 minuts](docs/09-guio-demo.md)
+- [Documentació integral — portada, índex i contingut unificat](docs/documentacio-completa.md)
