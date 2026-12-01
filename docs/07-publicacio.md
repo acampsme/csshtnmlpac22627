@@ -1,5 +1,10 @@
 # Publicació i desplegament
 
+## Enllaços del projecte i estat
+
+- Repositori GitHub: [https://github.com/acampsme/csshtnmlpac22627](https://github.com/acampsme/csshtnmlpac22627).
+- URL pública de Netlify: [https://uoccsshtml2.netlify.app/](https://uoccsshtml2.netlify.app/).
+
 ## Compilació de producció
 
 Abans de publicar:
@@ -12,19 +17,21 @@ El resultat es crea a `dist/`. La carpeta és l’arrel que ha de publicar el se
 
 No s’ha de publicar directament `src/`, perquè els enllaços i assets s’han de processar mitjançant Parcel.
 
-## Opció Netlify
+## Configuració de Netlify
 
-Configuració recomanada:
+El lloc ja està publicat a l’URL anterior. Per reproduir la configuració o desplegar actualitzacions:
 
-- Build command: `npm run build`
-- Publish directory: `dist`
-- Node: 18 o superior
+1. Crear un lloc nou a Netlify i connectar el repositori GitHub `acampsme/csshtnmlpac22627`.
+2. Configurar la comanda de build com `npm run build` i el directori publicat com `dist`.
+3. Seleccionar Node.js 18 o superior i iniciar el desplegament.
+4. Revisar els logs per confirmar que la instal·lació i la compilació acaben correctament.
+5. Obrir les quatre pàgines a [uoccsshtml2.netlify.app](https://uoccsshtml2.netlify.app/), provar la navegació i els components interactius, i revisar les vistes mòbil i escriptori.
 
-Si el repositori està en GitHub, Netlify pot executar la compilació automàticament després de cada canvi.
+Amb el repositori connectat, Netlify pot tornar a compilar i publicar automàticament cada canvi integrat a la branca configurada.
 
-## Opció GitHub Pages
+## Alternativa: GitHub Pages
 
-En un repositori amb GitHub Pages:
+Si en lloc de Netlify es tria GitHub Pages:
 
 1. Executar `npm run build`.
 2. Publicar el contingut de `dist/` en la branca o la carpeta configurada per Pages.
@@ -37,7 +44,8 @@ Les rutes relatives i els assets generats per Parcel permeten una publicació m�
 - [ ] `npm run lint:styles` sense errors.
 - [ ] `npm run build` finalitza correctament.
 - [ ] Les quatre pàgines s’obren des de `dist/`.
-- [ ] El menú, l’accordion i el modal funcionen.
+- [ ] El menú, l’acordió i el modal funcionen.
 - [ ] No hi ha imatges trencades.
 - [ ] Les pàgines es veuen bé en mòbil, tauleta i escriptori.
 - [ ] El peu i la navegació indiquen les quatre seccions.
+- [x] S’ha afegit a la documentació l’URL pública real de Netlify.

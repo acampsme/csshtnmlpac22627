@@ -24,12 +24,11 @@ Bootstrap 5.3 s’importa amb Sass i es personalitza mitjançant `with (...)` a 
 
 S’han personalitzat:
 
-- `$primary`.
-- `$secondary`.
-- `$success`.
-- `$border-radius`.
-- `$font-family-sans-serif`.
-- `$enable-shadows`.
+- `$primary: variables.$ink` per fer servir el blau fosc de la identitat visual als elements principals.
+- `$secondary: variables.$coral` i `$success: variables.$mint` per coordinar estats i accents amb la paleta comuna.
+- `$border-radius: 0.75rem` per establir un radi coherent als components.
+- `$font-family-sans-serif: variables.$font-family-sans-serif` per compartir la tipografia sans serif del lloc.
+- `$enable-shadows: true` per activar les ombres de Bootstrap; els components propis poden definir-ne una de diferent quan el disseny ho requereix.
 
 S’han utilitzat almenys els següents components:
 
@@ -39,7 +38,7 @@ S’han utilitzat almenys els següents components:
 - Accordion.
 - Modal.
 
-Els components s’activen des del JavaScript principal amb `import "bootstrap";`. Això permet el menú col·lapsable, l’acordion i el modal sense JavaScript propi duplicat.
+Els estils de Bootstrap s’importen des del partial Sass `_dependencies.scss`, amb la configuració anterior, i els components JavaScript s’activen des del fitxer principal amb `import "bootstrap";`. Això proporciona el menú col·lapsable, l’acordió i el modal sense duplicar-ne la lògica.
 
 ## Font Awesome
 

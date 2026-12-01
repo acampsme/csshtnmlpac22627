@@ -77,6 +77,11 @@ Aquest projecte implementa un lloc responsive de quatre pàgines per a unes jorn
 - `src/article.html`: pàgina editorial amb quatre paràgrafs, dues fotografies, cita i llista estilitzada.
 - `src/concurs.html`: pàgina lliure de bases i premis amb components interactius.
 
+### Enllaços del projecte
+
+- Lloc publicat: [https://uoccsshtml2.netlify.app/](https://uoccsshtml2.netlify.app/).
+- Repositori: [https://github.com/acampsme/csshtnmlpac22627](https://github.com/acampsme/csshtnmlpac22627).
+
 ### Metodologia i criteris
 
 S’ha aplicat una estructura SMACSS simplificada: variables i dependències a parcials globals i una partial per a cada pàgina. Els noms de classes són descriptius i modulars. S’han importat les eines mitjançant `_variables.scss`, `_dependencies.scss` i `layouts/`.
